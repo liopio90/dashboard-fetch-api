@@ -1,0 +1,261 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #ece9f7 0%, #120d16 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #333;
+}
+
+.contenedor {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 45px rgba(0, 0, 0, 0.25);
+  padding: 35px;
+  max-width: 600px;
+  width: 100%;
+  transition: transform 0.3s ease;
+}
+
+.contenedor:hover {
+  transform: translateY(-3px);
+}
+
+h1 {
+  color: #222;
+  margin-bottom: 25px;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.grupo-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.grupo-campo label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #444;
+}
+
+#nuevaTarea,
+#descripcionTarea,
+#fechaEntrega {
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 15px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#nuevaTarea:focus,
+#descripcionTarea:focus,
+#fechaEntrega:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 8px rgba(102, 126, 234, 0.4);
+}
+
+#btnAgregar {
+  padding: 12px 22px;
+  background: #667eea;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background 0.3s, transform 0.2s;
+}
+
+#btnAgregar:hover {
+  background: #5a67d8;
+}
+
+#btnAgregar:active {
+  transform: scale(0.96);
+}
+
+.btn-secundario {
+  padding: 12px 22px;
+  background: #10ac84;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  transition: background 0.3s, transform 0.2s;
+  width: 100%;
+}
+
+.btn-secundario:hover:not(:disabled) {
+  background: #01a3a4;
+}
+
+.btn-secundario:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.btn-secundario:disabled {
+  background: #c8d6e5;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.estado-api {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 20px;
+  transition: color 0.3s ease;
+}
+
+.estado-cargando {
+  color: #576574;
+}
+
+.estado-exito {
+  color: #10ac84;
+}
+
+.estado-error {
+  color: #ee5253;
+}
+
+.estadisticas {
+  background: #f7f7f7;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+  font-weight: 500;
+}
+
+.proxima-entrega {
+  margin-top: 10px;
+  background: #eef2ff;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #333;
+}
+
+#listaTareas {
+  list-style: none;
+}
+
+#listaTareas li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px;
+  background: #fafafa;
+  border-left: 4px solid #667eea;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+#listaTareas li:hover {
+  background: #f0f0f0;
+  transform: translateX(6px);
+}
+
+.texto-tarea {
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #333;
+  transition: color 0.3s;
+}
+
+.texto-tarea:hover {
+  color: #667eea;
+}
+
+.descripcion-tarea {
+  font-size: 14px;
+  color: #555;
+}
+
+.fecha-tarea {
+  font-size: 13px;
+  color: #777;
+}
+
+.input-editar {
+  flex: 1;
+  padding: 8px;
+  border: 2px solid #667eea;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.btn-editar,
+.btn-eliminar {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  background: #e0e0e0;
+  color: #333;
+}
+
+.btn-editar:hover {
+  background: #667eea;
+  color: #fff;
+}
+
+.btn-eliminar:hover {
+  background: #ff4757;
+  color: #fff;
+}
+
+.completada {
+  opacity: 0.7;
+  border-left-color: #2ed573;
+}
+
+.completada .texto-tarea {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .contenedor {
+    padding: 25px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  #btnAgregar {
+    width: 100%;
+  }
+}

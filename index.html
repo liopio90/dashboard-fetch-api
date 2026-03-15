@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorador DOM - Lista de Tareas</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="contenedor">
+        <h1 id="titulo">Mi Lista de Tareas</h1>
+        
+        <div class="formulario">
+            <div class="grupo-campo">
+                <input type="text" id="nuevaTarea" placeholder="Nombre de la tarea..." required>
+            </div>
+            
+            <div class="grupo-campo">
+                <textarea id="descripcionTarea" placeholder="Descripción (opcional)..." rows="3"></textarea>
+            </div>
+            
+            <div class="grupo-campo">
+                <label for="fechaEntrega">Fecha y hora de entrega:</label>
+                <input type="datetime-local" id="fechaEntrega" required>
+            </div>
+            
+            <button id="btnAgregar">Agregar Tarea</button>
+        </div>
+        
+        <div class="estadisticas">
+            <p><strong> Estadísticas:</strong> Total: <span id="totalTareas">0</span> | 
+                Completadas: <span id="completadas">0</span> | 
+                Pendientes: <span id="pendientes">0</span></p>
+            
+            <div id="proximaEntrega" class="proxima-entrega" style="display:none;">
+                <p><strong> Próxima entrega:</strong> <span id="textoProxima"></span></p>
+            </div>
+        </div>
+        
+        <div class="acciones-api" style="margin-bottom: 20px; text-align: center;">
+            <button id="btnObtenerAPI" class="btn-secundario">Obtener Tareas de API</button>
+            <div id="estadoAPI" class="estado-api"></div>
+        </div>
+        
+        <ul id="listaTareas"></ul>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
